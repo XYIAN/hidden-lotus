@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { HeroSection } from '@/components/common/hero-section';
 import { storiesData } from '@/constants/stories';
 import { StorySection } from '@/components/story';
+import { filterStories } from '@/lib/filter-stories';
 import '@/styles/animations.css';
 
 export default function StoryPage() {
@@ -17,28 +18,10 @@ export default function StoryPage() {
     { label: 'Meditation', value: 'meditation' },
   ];
 
-  const filteredStories = useMemo(() => {
-    let filtered = storiesData;
-
-    // Filter by search term
-    if (searchTerm) {
-      filtered = filtered.filter(
-        story =>
-          story.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          story.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          story.author.toLowerCase().includes(searchTerm.toLowerCase())
-      );
-    }
-
-    // Filter by category
-    if (selectedCategory) {
-      filtered = filtered.filter(
-        story => story.category.toLowerCase() === selectedCategory.toLowerCase()
-      );
-    }
-
-    return filtered;
-  }, [searchTerm, selectedCategory]);
+  const filteredStories = useMemo(
+    () => filterStories(storiesData, searchTerm, selectedCategory),
+    [searchTerm, selectedCategory]
+  );
 
   const clearFilters = () => {
     setSearchTerm('');
