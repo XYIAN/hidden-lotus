@@ -1,0 +1,27 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # 11 is a rewrite with a different component API; see README
+      - dependency-name: primereact
+        update-types: [version-update:semver-major]
+      # typescript-eslint supports TypeScript below 6.1
+      - dependency-name: typescript
+        update-types: [version-update:semver-major, version-update:semver-minor]
+      # 4.3 changes which utilities are generated; needs a visual review
+      - dependency-name: tailwindcss
+      - dependency-name: '@tailwindcss/postcss'
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']

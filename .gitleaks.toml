@@ -1,0 +1,16 @@
+title = "hidden-lotus gitleaks config"
+
+[extend]
+useDefault = true
+
+# A Monday.com API token was committed in 2025 inside one-off scripts and an
+# early API client. Those files were deleted in September 2025 and the token
+# no longer authenticates (checked 2026-12-14: the API answers 401). History
+# is not rewritten, so the scan skips only those removed paths.
+[[allowlists]]
+description = "Removed Monday.com integration files (dead token, files no longer exist)"
+paths = [
+  '''^scripts/[a-z-]+\.js$''',
+  '''^src/app/api/monday(\.disabled)?/classes/route\.ts$''',
+  '''^src/lib/monday-api\.ts$''',
+]

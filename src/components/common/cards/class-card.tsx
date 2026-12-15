@@ -1,5 +1,6 @@
 'use client'
 
+import { useRouter } from 'next/navigation'
 import { Button } from 'primereact/button'
 import { Tag } from 'primereact/tag'
 import { Image } from 'primereact/image'
@@ -12,6 +13,7 @@ interface ClassCardProps {
 }
 
 export function ClassCard({ classData }: ClassCardProps) {
+	const router = useRouter()
 	// Debug: Log the image path
 	console.log('ClassCard image path:', classData.image)
 
@@ -198,7 +200,7 @@ export function ClassCard({ classData }: ClassCardProps) {
 							fontWeight: '500',
 							textDecoration: 'none !important',
 						}}
-						onClick={() => (window.location.href = `/classes/${classData.id}`)}
+						onClick={() => router.push(`/classes/${classData.id}`)}
 						onMouseEnter={(e) => {
 							e.currentTarget.style.background = '#3d6b4a'
 							e.currentTarget.style.borderColor = '#3d6b4a'

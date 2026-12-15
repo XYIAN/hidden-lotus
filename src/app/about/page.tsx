@@ -1,10 +1,12 @@
 'use client'
 
+import { useRouter } from 'next/navigation'
 import { Card } from 'primereact/card'
 import { Button } from 'primereact/button'
 import { HeroSection } from '@/components/common/hero-section'
 
 export default function AboutPage() {
+	const router = useRouter()
 	return (
 		<div className="flex flex-column gap-6 px-2 sm:px-3 md:px-4 py-4 page-transition">
 			<HeroSection
@@ -142,7 +144,7 @@ export default function AboutPage() {
 								textDecoration: 'none !important',
 								gap: '0.5rem',
 							}}
-							onClick={() => (window.location.href = '/classes')}
+							onClick={() => router.push('/classes')}
 						/>
 						<Button
 							label="Contact Us"
@@ -154,7 +156,7 @@ export default function AboutPage() {
 								textDecoration: 'none !important',
 								gap: '0.5rem',
 							}}
-							onClick={() => (window.location.href = '/contact')}
+							onClick={() => router.push('/contact')}
 						/>
 					</div>
 				</Card>
