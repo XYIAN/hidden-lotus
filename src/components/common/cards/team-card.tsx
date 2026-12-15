@@ -9,6 +9,7 @@ import Image from 'next/image'
 import { LoadingSkeleton } from './loading-skeleton'
 import { TeamMember } from '@/constants/team'
 import { IMAGES } from '@/constants/images'
+import { teamSlug } from '@/lib/slug'
 
 interface TeamCardProps {
 	member: TeamMember
@@ -41,7 +42,7 @@ export function TeamCard({ member }: TeamCardProps) {
 			label="Learn More"
 			icon="pi pi-info-circle"
 			iconPos="right"
-			onClick={() => router.push(`/team/${member.name.toLowerCase().replace(/\s+/g, '-')}`)}
+			onClick={() => router.push(`/team/${teamSlug(member.name)}`)}
 			className="p-button-sm bg-soft-sage border-soft-sage"
 		/>
 	)

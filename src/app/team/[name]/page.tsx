@@ -1,12 +1,13 @@
 import { Tag } from 'primereact/tag'
 import { teamData } from '@/constants/team'
 import { TeamMember } from '@/types'
+import { teamSlug } from '@/lib/slug'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 
 export async function generateStaticParams() {
 	return teamData.map((member) => ({
-		name: member.name.toLowerCase().replace(/\s+/g, '-'),
+		name: teamSlug(member.name),
 	}))
 }
 
@@ -19,7 +20,7 @@ export default async function TeamMemberPage({ params }: PageProps) {
 	const member = teamData.find((m: TeamMember) => {
 		const decodedName = decodeURIComponent(name)
 		return (
-			m.name.toLowerCase().replace(/\s+/g, '-') === name.toLowerCase() ||
+			teamSlug(m.name) === name.toLowerCase() ||
 			m.name.toLowerCase() === decodedName.toLowerCase()
 		)
 	})

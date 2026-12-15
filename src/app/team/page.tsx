@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { teamSlug } from '@/lib/slug'
 import { HeroSection } from '@/components/common/hero-section'
 import { CardGrid, DisplayCard } from '@/components/common'
 import { teamData } from '@/constants/team'
@@ -176,7 +177,7 @@ export default function TeamPage() {
 							key={member.id}
 							data={{
 								...member,
-								href: `/team/${member.name.toLowerCase().replace(/\s+/g, '-')}`,
+								href: `/team/${teamSlug(member.name)}`,
 							}}
 							showType={true}
 							showProfession={true}
