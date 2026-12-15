@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import { Inter, Roboto_Mono } from 'next/font/google'
 import Script from 'next/script'
-import './globals.css'
-import '../styles/main.scss'
+// Order matters: globals.css (Tailwind and the site rules) must load after
+// PrimeFlex so that shared class names such as `.grid` resolve to the site rule.
 import 'primeicons/primeicons.css'
 import 'primeflex/primeflex.css'
+import '../styles/main.scss'
+import './globals.css'
 import { Providers } from '@/lib/providers'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'

@@ -1,20 +1,29 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
 
 interface LoadingProviderProps {
 	children: React.ReactNode
 }
 
+const subscribeNoop = () => () => {}
+
 export function LoadingProvider({ children }: LoadingProviderProps) {
-	const [loading, setLoading] = useState(false)
 	const pathname = usePathname()
+	// The path whose one-second overlay has already finished
+	const [settledPath, setSettledPath] = useState<string | null>(null)
+	// False on the server and during hydration, so the overlay is never in the static HTML
+	const hydrated = useSyncExternalStore(
+		subscribeNoop,
+		() => true,
+		() => false
+	)
+	const loading = hydrated && settledPath !== pathname
 
 	useEffect(() => {
-		// Show loading on route change
-		setLoading(true)
-		const timer = setTimeout(() => setLoading(false), 1000)
+		// Show the overlay for a second on first load and on every route change
+		const timer = setTimeout(() => setSettledPath(pathname), 1000)
 		return () => clearTimeout(timer)
 	}, [pathname])
 

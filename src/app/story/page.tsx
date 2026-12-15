@@ -1,13 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useMemo, useState } from 'react';
 import { HeroSection } from '@/components/common/hero-section';
-import { storiesData, Story } from '@/constants/stories';
+import { storiesData } from '@/constants/stories';
 import { StorySection } from '@/components/story';
 import '@/styles/animations.css';
 
 export default function StoryPage() {
-  const [filteredStories, setFilteredStories] = useState<Story[]>(storiesData);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('');
 
@@ -18,7 +17,7 @@ export default function StoryPage() {
     { label: 'Meditation', value: 'meditation' },
   ];
 
-  useEffect(() => {
+  const filteredStories = useMemo(() => {
     let filtered = storiesData;
 
     // Filter by search term
@@ -38,7 +37,7 @@ export default function StoryPage() {
       );
     }
 
-    setFilteredStories(filtered);
+    return filtered;
   }, [searchTerm, selectedCategory]);
 
   const clearFilters = () => {

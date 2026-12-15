@@ -1,6 +1,11 @@
 // Accessibility provider and utilities
-import React, { createContext, useContext, useEffect, useState } from 'react'
-// import { useMediaQuery } from '@/hooks/useMediaQuery' // Reserved for future use
+import React, {
+	createContext,
+	useContext,
+	useEffect,
+	useState,
+	useSyncExternalStore,
+} from 'react'
 
 interface AccessibilityContextType {
 	// Focus management
@@ -28,6 +33,14 @@ interface AccessibilityContextType {
 	skipLinks: Array<{ id: string; label: string }>
 }
 
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
+
+const subscribeReducedMotion = (onChange: () => void) => {
+	const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY)
+	mediaQuery.addEventListener('change', onChange)
+	return () => mediaQuery.removeEventListener('change', onChange)
+}
+
 const AccessibilityContext = createContext<
 	AccessibilityContextType | undefined
 >(undefined)
@@ -50,7 +63,17 @@ export const AccessibilityProvider: React.FC<AccessibilityProviderProps> = ({
 	children,
 }) => {
 	const [focusVisible, setFocusVisible] = useState(false)
-	const [reducedMotion, setReducedMotion] = useState(false)
+	// Follows the OS setting (false on the server and during hydration)
+	// until the user overrides it through setReducedMotion
+	const [reducedMotionOverride, setReducedMotion] = useState<boolean | null>(
+		null
+	)
+	const systemReducedMotion = useSyncExternalStore(
+		subscribeReducedMotion,
+		() => window.matchMedia(REDUCED_MOTION_QUERY).matches,
+		() => false
+	)
+	const reducedMotion = reducedMotionOverride ?? systemReducedMotion
 	const [highContrast, setHighContrast] = useState(false)
 	const [fontSize, setFontSize] = useState<'small' | 'medium' | 'large'>(
 		'medium'
@@ -59,22 +82,6 @@ export const AccessibilityProvider: React.FC<AccessibilityProviderProps> = ({
 		Array<{ id: string; label: string }>
 	>([])
 	const [announcementId, setAnnouncementId] = useState(0)
-
-	// const isMobile = useMediaQuery('(max-width: 768px)') // Reserved for future use
-
-	// Detect user preferences
-	useEffect(() => {
-		// Check for reduced motion preference
-		const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-		setReducedMotion(mediaQuery.matches)
-
-		const handleChange = (e: MediaQueryListEvent) => {
-			setReducedMotion(e.matches)
-		}
-
-		mediaQuery.addEventListener('change', handleChange)
-		return () => mediaQuery.removeEventListener('change', handleChange)
-	}, [])
 
 	// Focus management
 	useEffect(() => {

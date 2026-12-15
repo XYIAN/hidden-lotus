@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { Card } from 'primereact/card'
 import { Tag } from 'primereact/tag'
 import { Button } from 'primereact/button'
@@ -14,6 +15,7 @@ interface TeamCardProps {
 }
 
 export function TeamCard({ member }: TeamCardProps) {
+	const router = useRouter()
 	const [imageLoaded, setImageLoaded] = useState(false)
 	const [imageError, setImageError] = useState(false)
 
@@ -39,9 +41,7 @@ export function TeamCard({ member }: TeamCardProps) {
 			label="Learn More"
 			icon="pi pi-info-circle"
 			iconPos="right"
-			onClick={() =>
-				(window.location.href = `/team/${encodeURIComponent(member.name)}`)
-			}
+			onClick={() => router.push(`/team/${member.name.toLowerCase().replace(/\s+/g, '-')}`)}
 			className="p-button-sm bg-soft-sage border-soft-sage"
 		/>
 	)
