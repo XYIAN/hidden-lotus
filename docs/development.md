@@ -4,7 +4,7 @@
 
 ### Prerequisites
 
-- **Node.js**: Version 18.0 or higher
+- **Node.js**: Version 26 (see `.nvmrc`); 24 or higher is supported
 - **npm**: Version 8.0 or higher (or yarn/pnpm)
 - **Git**: For version control
 
