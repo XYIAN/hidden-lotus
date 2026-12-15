@@ -11,6 +11,8 @@ Welcome to the Hidden Lotus wellness platform documentation. This comprehensive 
 - [Data Flow](./data-flow.md) - State management and data patterns
 - [Code Review](./code-review.md) - Senior developer review and recommendations
 - [Development Guide](./development.md) - Setup and contribution guidelines
+- [Code Context](./code-context.md) - Short map of key files and conventions
+- [Brand and Operations](./brand-and-operations.md) - Client brand, services and location reference
 
 ## 🚀 Quick Start
 

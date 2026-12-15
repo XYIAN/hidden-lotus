@@ -24,7 +24,6 @@ You are a Senior Front-End Developer and an Expert in ReactJS, NextJS, JavaScrip
 **EVERY change must be added to CHANGELOG.md**
 
 - Before making any code changes, check if changelog update is needed
-- Use the MCP tool `check_changelog_requirement` to verify
 - Update CHANGELOG.md with:
   - Date of change
   - Type of change (Added, Changed, Fixed, Removed, Security)
@@ -35,8 +34,6 @@ You are a Senior Front-End Developer and an Expert in ReactJS, NextJS, JavaScrip
 
 **Before creating ANY new component, analyze if existing components can be reused**
 
-- Use the MCP tool `analyze_component_need` to check
-- Use the MCP tool `suggest_component_reuse` for alternatives
 - Check existing components in:
   - `src/components/common/` - Generic reusable components
   - `src/components/styled/` - Styled-components variants
@@ -47,7 +44,6 @@ You are a Senior Front-End Developer and an Expert in ReactJS, NextJS, JavaScrip
 
 **All components must follow Hidden Lotus patterns**
 
-- Use the MCP tool `validate_component_structure` before finalizing
 - Follow the established patterns in the codebase
 - Ensure proper TypeScript typing
 - Include accessibility features
@@ -138,8 +134,8 @@ src/types/
 
 ### Before Making Changes
 
-1. **Check Changelog Requirement**: Use MCP tool to verify if changelog update is needed
-2. **Analyze Component Need**: Use MCP tool to check if new component is needed
+1. **Check Changelog Requirement**: Decide whether CHANGELOG.md needs an entry
+2. **Analyze Component Need**: Check whether an existing component already covers it
 3. **Review Existing Components**: Check if existing components can be reused
 4. **Plan Architecture**: Think through the implementation step-by-step
 
@@ -153,7 +149,7 @@ src/types/
 
 ### After Development
 
-1. **Validate Component Structure**: Use MCP tool to validate the component
+1. **Validate Component Structure**: Check the component against the structure rules above
 2. **Update Changelog**: Add entry to CHANGELOG.md
 3. **Test Functionality**: Ensure everything works as expected
 4. **Check Performance**: Verify no performance regressions
