@@ -3,8 +3,7 @@
   publish = "out"
 
 [build.environment]
-  NODE_VERSION = "18"
-  NPM_VERSION = "9"
+  NODE_VERSION = "26"
   NEXT_PUBLIC_SITE_URL = "https://hiddenlotusmor.com"
 
 [dev]
