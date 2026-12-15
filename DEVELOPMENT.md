@@ -20,7 +20,7 @@
 - **Minor (0.X.0)**: New features, significant improvements
 - **Major (X.0.0)**: Breaking changes, major releases
 
-### Current Version: 1.0.6
+### Current Version: see `package.json`
 
 ## Code Standards
 

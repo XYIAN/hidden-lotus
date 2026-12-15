@@ -5,6 +5,41 @@ All notable changes to the Hidden Lotus project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.9.0] - 2026-12-14
+
+### Maintenance release
+
+The site is retired; this release brings the repository up to current tooling without changing how the site looks.
+
+#### Fixed
+
+- `npm run build` no longer fails: the `postbuild` script called `next-sitemap`, which was never installed
+- Team cards link to the page the static export generates (`/team/jaideep-patel`, not the URL-encoded name)
+
+#### Changed
+
+- Node 26 pinned (`.nvmrc`, `netlify.toml`), `engines` `>=24`
+- Next.js 15.3 to 16.5 (Turbopack), React 19.3, ESLint 10 with native flat config, TypeScript 6.0
+- `lint` runs `eslint .`; new `typecheck`, `test` and `test:watch` scripts
+- State that was synced in effects is now derived (`useMemo`, `useSyncExternalStore`)
+- README rewritten; MIT license scoped to source code, client assets and copy excluded
+
+#### Added
+
+- GitHub Actions CI (lint, typecheck, test, build, gitleaks) and Dependabot
+- Vitest suite: story filter, slugs, content integrity, page smoke renders
+- `LICENSE`, `.env.example`
+
+#### Removed
+
+- 757 committed files under `.cursor/node_modules` and the unused Cursor MCP helper
+- Unused dependencies: `zod`, `@hookform/resolvers`, `lucide-react`, `react-icons`, `@types/styled-components`
+- Unused modules: `usePerformance`, `PerformanceOptimizer`, `useMediaQuery`
+
+#### Security
+
+- `npm audit` findings: 19 (3 critical) down to 1 (`tar`, install-time only, via Tailwind 4.1)
+
 ## [2.8.9] - 2025-01-27
 
 ### 🧹 Code Cleanup & Monday.com Removal
