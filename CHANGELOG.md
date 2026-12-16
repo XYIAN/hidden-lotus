@@ -5,6 +5,12 @@ All notable changes to the Hidden Lotus project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Tailwind CSS 4.1.11 -> 4.3.5 (`npm audit`: 0 findings). The built CSS is byte-identical to the previous build, so no page changes: the PrimeReact/PrimeFlex `@import`s, the `@tailwind` directives and the rules that followed the SCSS import in `globals.css` were never emitted under 4.1 and stay out. The rules are kept, unimported, in `src/app/globals-as-written.css`.
+
 ## [2.9.0] - 2026-12-14
 
 ### Maintenance release

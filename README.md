@@ -28,7 +28,7 @@ All content lives in typed constants under `src/constants`. Booking was handled 
 | --- | --- |
 | Framework | Next.js 16.5 (App Router, `output: 'export'`, Turbopack) |
 | UI | React 19.3, PrimeReact 10.9, PrimeFlex, PrimeIcons |
-| Styling | Sass, styled-components 6, Tailwind CSS 4.1 |
+| Styling | Sass, styled-components 6, Tailwind CSS 4.3 |
 | Language | TypeScript 6.0 (strict) |
 | Quality | ESLint 10 (flat config), Vitest 5 + Testing Library |
 | Runtime | Node 26 (`.nvmrc`), `engines` `>=24` |
@@ -75,7 +75,7 @@ public/         images and brand assets
 
 Kept as they are on purpose; each would change how the site looks or is a rebuild.
 
-- **Tailwind is pinned at 4.1.11.** With this setup 4.1 generates almost no utility classes, and the look of the site depends on that. Tailwind 4.3 starts generating them and changes the layout of several pages.
+- **Tailwind is installed but emits nothing.** The site has always been styled by `src/styles` only: under Tailwind 4.1 the `@tailwind` directives, the PrimeReact/PrimeFlex `@import`s and the rules in the old `globals.css` were all dropped. Tailwind 4.3 would emit them and change every page, so they are not loaded; the old rules are kept, unimported, in `src/app/globals-as-written.css` (issue #18).
 - **PrimeReact stays on 10.x.** Version 11 is a rewrite with a different component API.
 - **`netlify.toml` is historical.** It records how the site was deployed; there is no Netlify project attached any more.
 - **Git history contains a Monday.com API token** from an early integration that was removed in September 2025. The token no longer authenticates. History was not rewritten; CI scans every push with gitleaks.
