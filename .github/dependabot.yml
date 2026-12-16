@@ -12,6 +12,9 @@ updates:
       # 11 is a rewrite with a different component API; see README
       - dependency-name: primereact
         update-types: [version-update:semver-major]
+      # PrimeIcons 8+ moved from MIT to the commercial PrimeUI licence; stay on 7.x (MIT).
+      - dependency-name: primeicons
+        versions: ['>=8']
       # typescript-eslint supports TypeScript below 6.1
       - dependency-name: typescript
         update-types: [version-update:semver-major, version-update:semver-minor]
